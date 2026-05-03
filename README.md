@@ -201,17 +201,6 @@ If you want to verify, the daemon binds a Unix socket under `/tmp` and never ope
 - **Embedding-based retrieval.** The retriever is keyword overlap with field weighting today. Good enough for ~30 files at ~80 KB. Once the corpus grows past that, swap the scoring function for sentence-transformers cosine similarity. Storage and CLI stay identical.
 - **Feedback ledger.** `feedback.jsonl` that biases retrieval scores toward analogies that landed and away from ones the user redirected from. Schema sketched in `references/memory_schema.md`.
 
-## Prior art and credits
-
-This skill is a remix. Crediting honestly:
-
-- [`tcmartin24/claude-tts`](https://github.com/tcmartin24/claude-tts) reaches the same persistent-subprocess + full-synth-then-play conclusion. The daemon design here is informed by that one.
-- [`eris-ths/eris-voice`](https://github.com/eris-ths/eris-voice) hits RTF ~1.0+ in fast mode and is the proof point that streaming becomes viable once synth keeps up with playback.
-- [`Blaizzy/mlx-audio`](https://github.com/Blaizzy/mlx-audio) is the underlying library doing all the actual model work. None of this exists without that project.
-- [`kapi2800/qwen3-tts-apple-silicon`](https://github.com/kapi2800/qwen3-tts-apple-silicon) is the voice-cloning baseline; the `./run clone-voice` flow is borrowed wholesale.
-
-If any of those projects feel like the right fit for your use case, use them directly. This skill exists because I wanted the memory-grounding layer welded onto the front of the TTS pipeline, and that piece is specific enough to my filesystem that a personal repo made more sense than a PR upstream.
-
 ## License
 
 MIT. See the `LICENSE` file at the repo root.
